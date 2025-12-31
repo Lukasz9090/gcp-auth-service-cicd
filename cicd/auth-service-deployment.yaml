@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-service-deployment
+  labels:
+    app: auth-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-service
+  template:
+    metadata:
+      labels:
+        app: auth-service
+    spec:
+      containers:
+        - name: auth-service-container
+          image: europe-central2-docker.pkg.dev/my-k8s-project-482709/my-docker-images/auth-service:aa90b6805ec6ff0b5610374184b37502f811a30e
+
+          ports:
+            - containerPort: 8080
